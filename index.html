@@ -1,13 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Hello Beluga</title>
 
   <style>
-    body{
+    *{
       margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
       height:100vh;
       display:flex;
       justify-content:center;
@@ -15,6 +20,7 @@
       background:#0f172a;
       color:white;
       font-family:Arial, sans-serif;
+      overflow:hidden;
     }
 
     .box{
@@ -23,6 +29,8 @@
       border-radius:20px;
       background:#1e293b;
       box-shadow:0 0 25px rgba(0,0,0,0.5);
+      width:420px;
+      animation:fadeIn 1s ease;
     }
 
     h1{
@@ -33,6 +41,80 @@
     p{
       font-size:20px;
       color:#cbd5e1;
+      margin-bottom:25px;
+    }
+
+    button{
+      padding:14px 28px;
+      border:none;
+      border-radius:12px;
+      background:#3b82f6;
+      color:white;
+      font-size:18px;
+      cursor:pointer;
+      transition:0.3s;
+      font-weight:bold;
+    }
+
+    button:hover{
+      background:#2563eb;
+      transform:scale(1.05);
+    }
+
+    .loading-screen{
+      position:fixed;
+      inset:0;
+      background:#020617;
+      display:none;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      z-index:999;
+    }
+
+    .loading-text{
+      font-size:35px;
+      margin-bottom:25px;
+      animation:pulse 1s infinite;
+    }
+
+    .bar-container{
+      width:350px;
+      height:30px;
+      background:#1e293b;
+      border-radius:30px;
+      overflow:hidden;
+      border:2px solid #334155;
+    }
+
+    .bar{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg,#3b82f6,#06b6d4);
+      transition:1s;
+    }
+
+    .percent{
+      margin-top:15px;
+      font-size:22px;
+      color:#93c5fd;
+    }
+
+    @keyframes pulse{
+      0%{opacity:1;}
+      50%{opacity:0.5;}
+      100%{opacity:1;}
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
     }
   </style>
 </head>
@@ -40,8 +122,50 @@
 
   <div class="box">
     <h1>Hello Beluga 👋</h1>
-    <p>Tell Luis, to  add more stuff here.</p>
+    <p>Tell Luis to add more stuff here.</p>
+
+    <button onclick="startRedirect()">
+      Play Bloodline Battlegrounds
+    </button>
   </div>
+
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-text">Redirecting...</div>
+
+    <div class="bar-container">
+      <div class="bar" id="bar"></div>
+    </div>
+
+    <div class="percent" id="percent">0%</div>
+  </div>
+
+  <script>
+    function startRedirect(){
+      const loadingScreen = document.getElementById("loadingScreen");
+      const bar = document.getElementById("bar");
+      const percent = document.getElementById("percent");
+
+      loadingScreen.style.display = "flex";
+
+      let progress = 0;
+
+      const interval = setInterval(() => {
+        progress += 10;
+
+        bar.style.width = progress + "%";
+        percent.innerText = progress + "%";
+
+        if(progress >= 100){
+          clearInterval(interval);
+
+          setTimeout(() => {
+            window.location.href =
+              "https://www.roblox.com/games/128981624732311/Bloodline-Battlegrounds";
+          }, 500);
+        }
+      }, 1000);
+    }
+  </script>
 
 </body>
 </html>
