@@ -17,48 +17,105 @@
       display:flex;
       justify-content:center;
       align-items:center;
-      background:#0f172a;
-      color:white;
-      font-family:Arial, sans-serif;
       overflow:hidden;
+      font-family:Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left,#2563eb 0%,transparent 35%),
+        radial-gradient(circle at bottom right,#7c3aed 0%,transparent 35%),
+        #020617;
+      color:white;
+    }
+
+    .particles{
+      position:absolute;
+      width:100%;
+      height:100%;
+      overflow:hidden;
+      z-index:0;
+    }
+
+    .particles span{
+      position:absolute;
+      width:6px;
+      height:6px;
+      background:white;
+      border-radius:50%;
+      opacity:0.3;
+      animation:float 15s linear infinite;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(100vh) scale(0);
+      }
+      100%{
+        transform:translateY(-10vh) scale(1);
+      }
     }
 
     .box{
+      position:relative;
+      z-index:2;
+      width:500px;
+      padding:45px;
+      border-radius:28px;
       text-align:center;
-      padding:40px;
-      border-radius:20px;
-      background:#1e293b;
-      box-shadow:0 0 25px rgba(0,0,0,0.5);
-      width:420px;
-      animation:fadeIn 1s ease;
+      backdrop-filter:blur(14px);
+      background:rgba(15,23,42,0.75);
+      border:1px solid rgba(255,255,255,0.1);
+      box-shadow:
+        0 0 40px rgba(59,130,246,0.25),
+        0 0 80px rgba(124,58,237,0.15);
+      animation:fadeUp 1s ease;
     }
 
     h1{
-      font-size:60px;
+      font-size:58px;
       margin-bottom:15px;
+      background:linear-gradient(90deg,#60a5fa,#a78bfa);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
     }
 
     p{
-      font-size:20px;
       color:#cbd5e1;
-      margin-bottom:25px;
+      font-size:20px;
+      margin-bottom:35px;
+      line-height:1.5;
+    }
+
+    .buttons{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
     }
 
     button{
-      padding:14px 28px;
+      padding:16px;
       border:none;
-      border-radius:12px;
-      background:#3b82f6;
-      color:white;
+      border-radius:16px;
       font-size:18px;
+      font-weight:bold;
+      color:white;
       cursor:pointer;
       transition:0.3s;
-      font-weight:bold;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .roblox-btn{
+      background:linear-gradient(90deg,#2563eb,#06b6d4);
+      box-shadow:0 0 20px rgba(37,99,235,0.4);
+    }
+
+    .site-btn{
+      background:linear-gradient(90deg,#7c3aed,#ec4899);
+      box-shadow:0 0 20px rgba(168,85,247,0.4);
     }
 
     button:hover{
-      background:#2563eb;
-      transform:scale(1.05);
+      transform:translateY(-3px) scale(1.03);
+      filter:brightness(1.1);
     }
 
     .loading-screen{
@@ -72,32 +129,39 @@
       z-index:999;
     }
 
-    .loading-text{
-      font-size:35px;
+    .loading-title{
+      font-size:40px;
       margin-bottom:25px;
+      font-weight:bold;
+      background:linear-gradient(90deg,#60a5fa,#c084fc);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
       animation:pulse 1s infinite;
     }
 
     .bar-container{
-      width:350px;
-      height:30px;
-      background:#1e293b;
+      width:400px;
+      height:32px;
+      background:#111827;
       border-radius:30px;
       overflow:hidden;
       border:2px solid #334155;
+      box-shadow:0 0 20px rgba(59,130,246,0.2);
     }
 
     .bar{
-      height:100%;
       width:0%;
-      background:linear-gradient(90deg,#3b82f6,#06b6d4);
+      height:100%;
+      border-radius:30px;
+      background:linear-gradient(90deg,#3b82f6,#8b5cf6,#ec4899);
       transition:1s;
     }
 
     .percent{
-      margin-top:15px;
-      font-size:22px;
-      color:#93c5fd;
+      margin-top:18px;
+      font-size:24px;
+      color:#bfdbfe;
+      font-weight:bold;
     }
 
     @keyframes pulse{
@@ -106,10 +170,10 @@
       100%{opacity:1;}
     }
 
-    @keyframes fadeIn{
+    @keyframes fadeUp{
       from{
         opacity:0;
-        transform:translateY(20px);
+        transform:translateY(25px);
       }
       to{
         opacity:1;
@@ -120,17 +184,39 @@
 </head>
 <body>
 
+  <div class="particles">
+    <span style="left:10%; animation-duration:10s;"></span>
+    <span style="left:20%; animation-duration:14s;"></span>
+    <span style="left:35%; animation-duration:9s;"></span>
+    <span style="left:50%; animation-duration:16s;"></span>
+    <span style="left:65%; animation-duration:11s;"></span>
+    <span style="left:80%; animation-duration:13s;"></span>
+    <span style="left:90%; animation-duration:18s;"></span>
+  </div>
+
   <div class="box">
     <h1>Hello Beluga 👋</h1>
-    <p>Tell Luis to add more stuff here.</p>
 
-    <button onclick="startRedirect()">
-      Play Bloodline Battlegrounds
-    </button>
+    <p>
+      Tell Luis to add even more cool stuff here.<br>
+      Fancy buttons, smooth redirects, and glowing UI included ✨
+    </p>
+
+    <div class="buttons">
+      <button class="roblox-btn"
+        onclick="startRedirect('https://www.roblox.com/games/128981624732311/Bloodline-Battlegrounds')">
+        🎮 Play Bloodline Battlegrounds
+      </button>
+
+      <button class="site-btn"
+        onclick="startRedirect('https://sites.google.com/view/jjkfanmade/pagina-de-pornire')">
+        🌐 Open JJK Fanmade Site
+      </button>
+    </div>
   </div>
 
   <div class="loading-screen" id="loadingScreen">
-    <div class="loading-text">Redirecting...</div>
+    <div class="loading-title">Redirecting...</div>
 
     <div class="bar-container">
       <div class="bar" id="bar"></div>
@@ -140,7 +226,7 @@
   </div>
 
   <script>
-    function startRedirect(){
+    function startRedirect(url){
       const loadingScreen = document.getElementById("loadingScreen");
       const bar = document.getElementById("bar");
       const percent = document.getElementById("percent");
@@ -159,8 +245,7 @@
           clearInterval(interval);
 
           setTimeout(() => {
-            window.location.href =
-              "https://www.roblox.com/games/128981624732311/Bloodline-Battlegrounds";
+            window.location.href = url;
           }, 500);
         }
       }, 1000);
